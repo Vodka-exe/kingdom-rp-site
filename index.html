@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كينج دووم 2026 — Kingdom RP</title>
+<style>
+  :root{
+    --bg:#070707; --red:#c1121f; --red2:#ff2d2d; --gold:#d4a017;
+    --text:#f2f2f2; --muted:#9a9a9a; --border:rgba(255,255,255,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:0;z-index:-2;
+    background:radial-gradient(circle at 50% 0%,rgba(193,18,31,.22),transparent 55%),
+               radial-gradient(circle at 100% 100%,rgba(212,160,23,.08),transparent 50%),#070707}
+  header{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+    padding:14px 6vw;background:rgba(7,7,7,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:1px;cursor:pointer}
+  .brand-mark{width:42px;height:42px;border-radius:50%;
+    background:conic-gradient(from 0deg,var(--red),var(--gold),var(--red));
+    display:grid;place-items:center;font-size:18px;font-weight:900;color:#000;
+    box-shadow:0 0 18px rgba(193,18,31,.55)}
+  nav{display:flex;gap:22px}
+  nav a{color:var(--muted);text-decoration:none;font-size:14px;cursor:pointer}
+  nav a:hover{color:var(--red2)}
+
+  .hero{min-height:75vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:60px 6vw 40px;position:relative;overflow:hidden;
+    background:
+      radial-gradient(circle at 50% 40%, rgba(193,18,31,.35), transparent 60%),
+      radial-gradient(circle at 15% 80%, rgba(212,160,23,.15), transparent 45%),
+      radial-gradient(circle at 85% 20%, rgba(255,45,45,.15), transparent 45%),
+      linear-gradient(180deg, #120506 0%, #070707 100%);
+    border-bottom:1px solid var(--border);
+  }
+  .hero::before{
+    content:"♛";
+    position:absolute;
+    font-size:280px;
+    color:rgba(193,18,31,.08);
+    top:50%; left:50%;
+    transform:translate(-50%,-50%);
+    pointer-events:none;
+    filter:blur(2px);
+  }
+  .hero > *{position:relative;z-index:2;}
+  .hero-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:999px;
+    border:1px solid rgba(193,18,31,.5);background:rgba(0,0,0,.6);color:#ffb3b3;font-size:12px;margin-bottom:22px}
+  .hero-badge .dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px #22c55e}
+  .hero h1{font-size:clamp(40px,7vw,86px);font-weight:900;line-height:1.05;
+    background:linear-gradient(180deg,#fff 0%,#ffb3b3 45%,var(--red) 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:0 5px 25px rgba(0,0,0,.8);
+  }
+  .hero h1 small{display:block;font-size:30px;letter-spacing:8px;color:var(--muted);margin-top:12px}
+  .hero p{max-width:640px;margin:22px auto 0;color:#ddd;font-size:16px;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+  .hero .support-cta{margin-top:20px;display:inline-block;padding:10px 26px;border-radius:10px;
+    background:rgba(193,18,31,.25);border:1px solid #c1121f;color:#ffb3b3;font-weight:700;
+    text-decoration:none;transition:.2s;backdrop-filter:blur(6px)}
+  .hero .support-cta:hover{background:rgba(193,18,31,.45);transform:translateY(-2px)}
+
+  .sections{max-width:1200px;margin:0 auto;padding:40px 20px;display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;
+    background:
+      radial-gradient(circle at 50% 50%, rgba(193,18,31,.25), transparent 65%),
+      radial-gradient(circle at 85% 15%, rgba(212,160,23,.12), transparent 45%),
+      linear-gradient(180deg, #120506 0%, #070707 100%);
+    border-radius: 14px;
+  }
+  .card-btn{background:rgba(26,11,11,.75);border:1px solid #3a1515;border-radius:14px;padding:26px;text-align:center;cursor:pointer;transition:.2s}
+  .card-btn:hover{border-color:var(--red);transform:translateY(-4px);box-shadow:0 10px 25px rgba(193,18,31,.25)}
+  .card-btn h3{color:#ff6b6b;margin-bottom:8px;font-size:20px}
+  .card-btn p{color:#aaa;font-size:13px}
+
+  .grid-view{display:none;max-width:1200px;margin:0 auto;padding:30px 20px 80px}
+  .grid-view.active{display:block}
+  .grid-header{text-align:center;margin-bottom:36px}
+  .grid-header h2{font-size:34px;font-weight:800;color:#ffc4c4}
+  .grid-header p{color:var(--muted);font-size:14px}
+  .line-sep{width:80px;height:3px;margin:14px auto 0;background:linear-gradient(90deg,var(--red),var(--gold));border-radius:2px}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+  .item-card{position:relative;background:#120808;border:1px solid #2e1212;border-radius:14px;padding:22px 18px;text-align:center;cursor:pointer;transition:.2s;overflow:hidden}
+  .item-card:hover{border-color:var(--red);transform:translateY(-4px)}
+  .item-card .tag{position:absolute;top:12px;right:12px;background:var(--red);color:#fff;font-size:11px;font-weight:800;padding:3px 10px;border-radius:6px;z-index:2}
+  .item-card .icon{font-size:40px;margin:10px 0 12px}
+  .item-card .car-img{width:100%;height:150px;object-fit:cover;border-radius:10px;margin-bottom:12px;display:block;border:1px solid #331212}
+  .car-fallback{width:100%;height:150px;border-radius:10px;margin-bottom:12px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;color:#ff6b6b;background:radial-gradient(circle at 50% 50%, rgba(193,18,31,.25), #0a0303);border:1px solid #331212}
+  .item-card h3{font-size:18px;font-weight:800;color:#fff;margin-bottom:6px}
+  .item-card p{font-size:13px;color:#aaa;margin-bottom:14px}
+  .item-card .price{display:inline-block;background:#1f0c0c;border:1px solid #4a1c1c;color:#fbbf24;font-weight:800;font-size:14px;padding:8px 18px;border-radius:10px}
+
+  .back-btn{background:rgba(255,255,255,.05);border:1px solid var(--border);color:#fff;padding:10px 18px;border-radius:10px;cursor:pointer;margin-bottom:24px;font-weight:600}
+  .back-btn:hover{background:rgba(255,255,255,.12)}
+
+  .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9999;align-items:center;justify-content:center;padding:20px}
+  .modal.open{display:flex}
+  .modal-box{background:#140808;border:1px solid #3a1515;border-radius:16px;max-width:700px;width:100%;padding:28px;position:relative;max-height:85vh;overflow:auto}
+  .modal-close{position:absolute;top:12px;left:12px;background:#3a1515;color:#fff;border:none;border-radius:8px;padding:6px 12px;cursor:pointer}
+  .modal-box h2{color:#ff6b6b;margin-bottom:16px;font-size:24px}
+  .modal-box .list-item{background:#1e0c0c;border:1px solid #331212;border-radius:10px;padding:14px 18px;margin-bottom:10px;color:#fff;font-weight:700;font-size:16px;text-align:right}
+  .pagination{display:flex;justify-content:center;gap:10px;margin-top:15px}
+  .pagination button{background:#2a0e0e;border:1px solid #4a1c1c;color:#fff;padding:6px 14px;border-radius:8px;cursor:pointer}
+  .pagination button:disabled{opacity:.4;cursor:not-allowed}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 20px;border-top:1px solid var(--border)}
+
+  .ads-full{
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .ad-banner-full{
+    position: relative;
+    width: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #2a1111;
+    box-shadow: 0 8px 25px rgba(0,0,0,.7);
+    background: #0a0a0a;
+  }
+  .ad-banner-full img{
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .ad-banner-full::after{
+    content:"";
+    position:absolute;
+    top:0; left:-40%;
+    width:20%; height:100%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,.15), transparent);
+    transform: skewX(-20deg);
+    animation: shineMove 6s linear infinite;
+    z-index:5;
+    pointer-events:none;
+  }
+  @keyframes shineMove{
+    0%{left:-40%;}
+    100%{left:140%;}
+  }
+
+  .support-page{display:none;max-width:900px;margin:0 auto;padding:40px 20px 80px}
+  .support-page.active{display:block}
+  .support-card{background:#120808;border:1px solid #3a1515;border-radius:16px;padding:34px;text-align:center}
+  .support-card h2{color:#ff6b6b;font-size:30px;margin-bottom:10px}
+  .support-card p{color:#bbb;margin-bottom:24px}
+  .support-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+  .support-option{background:#1a0b0b;border:1px solid #331212;border-radius:12px;padding:22px;text-decoration:none;color:#fff;transition:.2s;display:flex;flex-direction:column;align-items:center;gap:10px}
+  .support-option:hover{border-color:var(--red);transform:translateY(-4px)}
+  .support-option .icon{font-size:36px}
+  .support-option h3{font-size:17px;color:#ff6b6b}
+  .support-option p{font-size:12px;color:#aaa;margin:0}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand" onclick="showHome()">
+    <div class="brand-mark">K</div>
+    <div><span>كينج دووم</span><small>KINGDOM RP</small></div>
+  </div>
+  <nav>
+    <a href="javascript:void(0)" onclick="showHome()">الرئيسية</a>
+    <a href="javascript:void(0)" onclick="openCategory('packs')">الحزم</a>
+  </nav>
+</header>
+
+<div id="home">
+  <section class="hero">
+    <div class="hero-badge"><span class="dot"></span> السيرفر متصل الآن</div>
+    <h1>كينج دووم <span>2026</span><small>KINGDOM RP</small></h1>
+    <p>اختر حزمتك، ادخل السيرفر، وابدأ الحكم. كل الحزم متاحة الآن داخل كينج دووم 2026.</p>
+    <a href="javascript:void(0)" onclick="openSupport()" class="support-cta">تواصل مع الدعم</a>
+  </section>
+
+  <section class="sections">
+    <div class="card-btn" onclick="openCategory('ids')"><h3>الأيديات</h3><p>اضغط للدخول</p></div>
+    <div class="card-btn" onclick="openCategory('packs')"><h3>الحزم</h3><p>اضغط للدخول</p></div>
+    <div class="card-btn" onclick="openCategory('ads')"><h3>الإعلانات الخاصة</h3><p>اضغط للدخول</p></div>
+    <div class="card-btn" onclick="openCategory('cars')"><h3>السيارات الخاصة</h3><p>اضغط للدخول</p></div>
+  </section>
+</div>
+
+<div id="gridView" class="grid-view">
+  <button class="back-btn" onclick="showHome()">← رجوع للرئيسية</button>
+  <div class="grid-header"><h2 id="gridTitle"></h2><p id="gridSubtitle"></p><div class="line-sep"></div></div>
+  <div id="cardsContainer" class="cards"></div>
+</div>
+
+<div id="supportPage" class="support-page">
+  <button class="back-btn" onclick="showHome()">← رجوع للرئيسية</button>
+  <div class="support-card">
+    <h2>الدعم الفني</h2>
+    <p>اختر طريقة التواصل المناسبة لك:</p>
+    <div class="support-options">
+      <a class="support-option" href="https://discord.gg/516" target="_blank">
+        <div class="icon">💬</div>
+        <h3>ديسكورد الدعم</h3>
+        <p>تواصل مع الدعم عبر الديسكورد</p>
+      </a>
+      <a class="support-option" href="https://wa.me/ضع_الرقم" target="_blank">
+        <div class="icon">📱</div>
+        <h3>واتساب</h3>
+        <p>راسلنا مباشرة</p>
+      </a>
+      <a class="support-option" href="mailto:support@kingdomrp.com">
+        <div class="icon">✉️</div>
+        <h3>البريد الإلكتروني</h3>
+        <p>أرسل طلبك عبر الإيميل</p>
+      </a>
+    </div>
+  </div>
+</div>
+
+<div id="listModal" class="modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeList()">✕</button>
+    <h2 id="listTitle"></h2>
+    <div id="listContent"></div>
+    <div id="pagination" class="pagination"></div>
+  </div>
+</div>
+
+<footer>Kingdom RP © 2026 — جميع الحقوق محفوظة</footer>
+
+<script>
+  const idRanges = {
+    1: {start: 1, end: 9},
+    2: {start: 10, end: 99},
+    3: {start: 100, end: 999},
+    4: {start: 1000, end: 9999},
+    5: {start: 10000, end: 99999},
+    6: {start: 100000, end: 999999},
+    7: {start: 1000000, end: 9999999},
+    8: {start: 10000000, end: 99999999},
+    9: {start: 100000000, end: 999999999}
+  };
+
+  const data = {
+    ids: {
+      title: 'الأيديات المتاحة',
+      subtitle: 'اضغط على أي ID لعرض كل الأيديات الخاصة به',
+      cards: [
+        { tag:'ID', icon:'🪪', title:'ايدي رباعي سالب', desc:'كل الأيديات الرباعية بالسالب.', price:'250', range: idRanges[4], neg: true },
+        { tag:'ID', icon:'🪪', title:'ايدي ثلاثي', desc:'كل الأيديات الثلاثية.', price:'200', range: idRanges[3], neg: false },
+        { tag:'ID', icon:'🪪', title:'ايدي أحادي', desc:'جميع الأرقام الأحادية (1 - 9)', price:'1000', range: idRanges[1], neg: false },
+        { tag:'ID', icon:'🪪', title:'ايدي ثلاثي سالب', desc:'كل الأيديات الثلاثية بالسالب.', price:'280', range: idRanges[3], neg: true },
+        { tag:'ID', icon:'🪪', title:'ايدي خماسي سالب', desc:'كل الأيديات الخماسية بالسالب.', price:'380', range: idRanges[5], neg: true },
+        { tag:'ID', icon:'🪪', title:'ايدي سداسي سالب', desc:'كل الأيديات السداسية بالسالب.', price:'420', range: idRanges[6], neg: true },
+        { tag:'ID', icon:'🪪', title:'ايدي سباعي سالب', desc:'كل الأيديات السباعية بالسالب.', price:'500', range: idRanges[7], neg: true },
+        { tag:'ID', icon:'🪪', title:'ايدي ثماني سالب', desc:'كل الأيديات الثمانية بالسالب.', price:'600', range: idRanges[8], neg: true },
+        { tag:'ID', icon:'🪪', title:'ايدي تساعي سالب', desc:'كل الأيديات التساعية بالسالب.', price:'700', range: idRanges[9], neg: true },
+        { tag:'ID', icon:'🪪', title:'ايدي ثنائي', desc:'كل الأيديات الثنائية.', price:'350', range: idRanges[2], neg: false }
+      ]
+    },
+    packs: {
+      title: 'الحزم المتاحة', subtitle: 'اضغط على أي حزمة لعرض التفاصيل',
+      cards: [
+        { tag:'HERO', icon:'🦸', title:'Super Heros', desc:'قدرات خارقة.', price:'250', items:['Super Heros — 250'] },
+        { tag:'CARS', icon:'🚗', title:'Baby • Cars', desc:'سيارات صغيرة.', price:'150', items:['Baby • Cars — 150'] },
+        { tag:'WEAPON', icon:'🔫', title:'MK2', desc:'سلاح MK2.', price:'300', items:['MK2 — 300'] },
+        { tag:'ID', icon:'📄', title:'Special Id', desc:'ID خاص.', price:'1000 – 100', items:['Special Id — 1000 – 100'] },
+        { tag:'RANK', icon:'🏅', title:'Silver', desc:'رتبة فضية.', price:'200', items:['Silver — 200'] },
+        { tag:'KILL', icon:'☠️', title:'Kill Message', desc:'رسالة قتل.', price:'120', items:['Kill Message — 120'] },
+        { tag:'WEAPON', icon:'💥', title:'Special Weapons', desc:'أسلحة خاصة.', price:'350', items:['Special Weapons — 350'] },
+        { tag:'ACTION', icon:'⚡', title:'كلاش • سحب • تلوين', desc:'كلبشة وسحب وتلوين.', price:'180', items:['كلاش • سحب • تلوين — 180'] },
+        { tag:'PACK', icon:'📦', title:'Kingdom Pack', desc:'باقة شاملة.', price:'400', items:['Kingdom Pack — 400'] },
+        { tag:'VIP', icon:'👑', title:'VIP', desc:'صلاحيات VIP.', price:'500', items:['VIP — 500'] },
+        { tag:'CARS', icon:'💎', title:'Diamond', desc:'الحزمة مميزات', price:'300', items: [
+          "مقر حصري موجود في المدينة الاولى في موقع جميل",
+          "36 سكن (قابل للتمدد)",
+          "26 سيارة من النوعيات الحديثة (قابل للتمدد)",
+          "8 طائرات من نوعية هيليكوبتر",
+          "اسلحة مجانية داخل المقر",
+          "بنك + مطعم داخل المقر",
+          "اعلان خاص بالحزمة",
+          "اعفاء من الضرائب والمخالفات بقيمة 50%",
+          "تصريح دخول طيارة في المدينة الامنة",
+          "واسطة بنسبة 15% في الشكوى على الوزارات",
+          "رتبة بالديسكورد خاصة",
+          "اسم الشات خاص باللعبه",
+          "ميزة الكلبشة والسحب",
+          "50 مليون كاش"
+        ]},
+        { tag:'MENU', icon:'⚙️', title:'ViP Menu', desc:'قائمة vMenu', price:'1000', items: [
+          "طيران F2",
+          "رتبه خاصه بالدسكورد",
+          "ورتبه خاصه باللعبه",
+          "انزال صياره عن طريق vMeun",
+          "تغيير الجو",
+          "تمكنك اخد جميع الاسلحه",
+          "يمكن الطيران وانت داخل السياره",
+          "حفط ملابس داخل ال vMun"
+        ]},
+        { tag:'MENU', icon:'⚙️', title:'vMun', desc:'قائمة vMun', price:'500', items: [
+          "طيران F2",
+          "رتبه خاصه بالدسكورد",
+          "ورتبه خاصه باللعبه",
+          "انزال صياره عن طريق vMeun",
+          "تغيير الجو",
+          "تمكنك اخد جميع الاسلحه",
+          "يمكن الطيران وانت داخل السياره",
+          "حفط ملابس داخل ال vMun"
+        ]}
+      ]
+    },
+    ads: {
+      title: 'الإعلانات الخاصة', subtitle: 'إعلانات حصرية ومتحركة',
+      cards: [],
+      adSlides: [
+        { name: 'Yazan -8', img: 'https://media.discordapp.net/attachments/1542193303812841512/1549072121626366033/-8.gif?ex=6b2c8a96&is=6b2b3916&hm=67191e492dfc0acd8ddddeac089b9b0ebff787a3138de413d8953fc594f7aa23' },
+        { name: 'ABO ALHAMED', img: 'https://media.discordapp.net/attachments/1542193303812841512/1574089560638365817/download.gif?ex=6b2c9664&is=6b2b44e4&hm=9945e2de8c1cba38d5d5b6f4fe6edbaf6699c1008ced7fe4adf63dbe520a3341' },
+        { name: 'rbe3 0', img: 'https://media.discordapp.net/attachments/1542193303812841512/1543778302475374592/Rbe3_2.gif?ex=6b2d0ed5&is=6b2bbd55&hm=4101243aedfd0f081c0bca547eecd6984719bbf4fcf5bab8e10190d55dad7b2d' },
+        { name: 'HOUSI', img: 'https://media.discordapp.net/attachments/1542193303812841512/1578788661158481970/12.webp?ex=6b2c8b45&is=6b2b39c5&hm=9a2300e3170193925e1f05afd7a325ed010757f5b20334c707beaaba3dcaff8b&animated=true' }
+      ]
+    },
+    cars: {
+      title: 'السيارات الخاصة', subtitle: 'سيارات حصرية',
+      cards: [
+        { tag:'CARS', title:'Mustafa', desc:'سيارة خاصة لـ Mustafa.', price:'200', img:'https://media.discordapp.net/attachments/1573074766821331144/1585310341716512838/image.png?ex=6b2d32cf&is=6b2be14f&hm=0be60402978cbc63326e67d6e15f7f2e3d2d00043595d4fac0721eaec19b756b&format=webp&quality=lossless' },
+        { tag:'CARS', title:'Venom', desc:'سيارة خاصة لـ Venom.', price:'200', img:'https://media.discordapp.net/attachments/1573074766821331144/1585310304722755666/image.png?ex=6b2d32c6&is=6b2be146&hm=86935a6a281e7a26d525afc23235fce561bb5d17230d90c9799f9592db3968db&format=webp&quality=lossless' },
+        { tag:'CARS', title:'Housi', desc:'سيارة خاصة لـ Housi.', price:'200', img:'https://media.discordapp.net/attachments/1573074766821331144/1585310223315243120/image.png?ex=6b2d32b2&is=6b2be132&hm=ce4245d8fcd9f72e1a7280332b773d5a510758c8d1d81f64f0ffb94f3ba051a0&format=webp&quality=lossless' }
+      ]
+    }
+  };
+
+  let currentPage = 0;
+  const PAGE_SIZE = 50;
+  let currentCard = null;
+
+  function renderCards(cards){
+    document.getElementById('cardsContainer').innerHTML = cards.map((c, idx) => `
+      <div class="item-card" onclick="openList(${idx})">
+        <span class="tag">${c.tag}</span>
+        ${c.img ? `<img class="car-img" src="${c.img}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="car-fallback" style="display:none;">${c.title}</div>` :
+        `<div class="car-fallback">${c.title}</div>`}
+        <h3>${c.title}</h3>
+        <p>${c.desc}</p>
+        <div class="price">السعر: ${c.price}</div>
+      </div>
+    `).join('');
+  }
+
+  function openCategory(key){
+    const cat = data[key];
+    window._currentCards = cat.cards;
+    document.getElementById('gridTitle').innerText = cat.title;
+    document.getElementById('gridSubtitle').innerText = cat.subtitle;
+
+    if(cat.adSlides){
+      document.getElementById('cardsContainer').innerHTML = `
+        <div class="ads-full">
+          ${cat.adSlides.map(s => `
+            <div class="ad-banner-full">
+              <img src="${s.img}" alt="${s.name}">
+            </div>
+          `).join('')}
+        </div>
+      `;
+    } else {
+      renderCards(cat.cards);
+    }
+
+    document.getElementById('home').style.display = 'none';
+    document.getElementById('supportPage').classList.remove('active');
+    document.getElementById('gridView').classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  function openSupport(){
+    document.getElementById('home').style.display = 'none';
+    document.getElementById('gridView').classList.remove('active');
+    document.getElementById('supportPage').classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  function openList(idx){
+    currentCard = window._currentCards[idx];
+    currentPage = 0;
+    document.getElementById('listTitle').innerText = currentCard.title;
+    renderPage();
+    document.getElementById('listModal').classList.add('open');
+  }
+
+  function renderPage(){
+    const content = document.getElementById('listContent');
+    const pager = document.getElementById('pagination');
+
+    if(currentCard.range){
+      const {start, end} = currentCard.range;
+      const total = end - start + 1;
+      const totalPages = Math.ceil(total / PAGE_SIZE);
+      const pageStart = start + currentPage * PAGE_SIZE;
+      const pageEnd = Math.min(pageStart + PAGE_SIZE - 1, end);
+
+      let html = '';
+      for(let i = pageStart; i <= pageEnd; i++){
+        html += `<div class="list-item">ايدي ${currentCard.neg ? '-' : ''}${i} — ${currentCard.price}</div>`;
+      }
+      content.innerHTML = html;
+
+      pager.innerHTML = `
+        <button onclick="changePage(-1)" ${currentPage === 0 ? 'disabled' : ''}>السابق</button>
+        <span style="color:#aaa;align-self:center;">صفحة ${currentPage + 1} من ${totalPages}</span>
+        <button onclick="changePage(1)" ${currentPage >= totalPages - 1 ? 'disabled' : ''}>التالي</button>
+      `;
+    } else {
+      content.innerHTML = (currentCard.items || [currentCard.title])
+        .map(item => `<div class="list-item">${item}</div>`).join('');
+      pager.innerHTML = '';
+    }
+  }
+
+  function changePage(dir){
+    currentPage += dir;
+    renderPage();
+  }
+
+  function closeList(){
+    document.getElementById('listModal').classList.remove('open');
+  }
+
+  function showHome(){
+    document.getElementById('gridView').classList.remove('active');
+    document.getElementById('supportPage').classList.remove('active');
+    document.getElementById('home').style.display = 'block';
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+</script>
+
+</body>
+</html>
